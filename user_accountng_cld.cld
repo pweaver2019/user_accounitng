@@ -1,0 +1,64 @@
+define verb user_accountng
+	image "sys$login:user_accountng_cld"
+
+	parameter p1
+		label = infile
+		value (type = $INFILE,default = "SYS$MANAGER:ACCOUNTNG.DAT")
+
+	qualifier outfile
+		default
+		NONNEGATABLE
+		value (type=$outfile,default = "sys$output")
+
+	qualifier username_filter
+		value (required,list)
+
+	qualifier before
+		value (default=TODAY,type=$datetime)
+
+	qualifier since
+		value (default=TODAY,type=$datetime)
+
+	qualifier account_filter
+		value (required,list)
+
+	qualifier images
+
+	qualifier search_string
+		value (required)
+
+	qualifier pid		! Displays the PID for each record
+
+	qualifier log		! Turns on logging of files
+
+	qualifier statistics	! Displays basic stats at the end
+
+!
+!	Qualifiers needed for Common File Qualifier Routines
+!
+
+	qualifier confirm
+	qualifier exclude,value(required,list)
+!!		qualifier before,value(default=today,type=$datetime) - cannot use these since they are used to select records
+!!		qualifier since,value(default=today,type=$datetime)
+	qualifier created
+	qualifier modified
+	qualifier expired
+	qualifier backup
+	qualifier by_owner,value(type=$uic)
+
+!
+!	Note that the next three qualifiers only work on
+!	newer versions of VMS, if the UTIL_EXAMPLE.FOR
+!	throws errors when compiline lines that inlcude
+!	UTIL$M_CQF_ACCESSED, UTIL$M_CQF_ATTRIBUTES or
+!	UTIL$M_CQF_UPDATE_DATA then these qualifiers were
+!	not avaialbe when this version of VMS was released
+!
+	qualifier accessed
+	qualifier attributes
+	qualifier update_data
+!
+
+
+	disallow username_filter and account_filter

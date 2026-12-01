@@ -1,0 +1,76 @@
+	INCLUDE '($ACRDEF)/LIST'
+	include	'($DVIDEF)'
+
+	STRUCTURE	/PACKET/
+		UNION
+		MAP
+			CHARACTER*255	OVERLAY
+		END MAP
+		MAP
+			RECORD /ACRDEF/DEF	!Packet Header
+		END MAP
+		MAP
+			RECORD /ACRDEF2/DEF2	!ID Packet
+		END MAP
+		MAP
+			RECORD /ACRDEF3/DEF3	!Resource Packet
+		END MAP
+		MAP
+			RECORD /ACRDEF4/DEF4	!Imagename Packet
+		END MAP
+		MAP
+			RECORD /ACRDEF5/DEF5	!Print Packet
+		END MAP
+		MAP
+			RECORD /ACRDEF6/DEF6	!Filename Packet
+		END MAP
+		MAP
+			RECORD /ACRDEF7/DEF7	!User Data Packet
+		END MAP
+		MAP
+			CHARACTER*1000	PACKET_STRING	!String for Packet
+		END MAP
+		END UNION
+	END STRUCTURE
+
+	STRUCTURE	/MYACRDEF/	!Structure of the Accounting Record
+		UNION
+		MAP
+			RECORD /ACRDEF/DEF	!ACR Record Header
+		END MAP
+		MAP
+			RECORD /ACRDEF1/DEF1	!ACR Record System Time
+		END MAP
+		MAP
+			CHARACTER*5000 ACR_STRING	!String for the rest of
+							!the Record
+		END MAP
+		END UNION
+	END STRUCTURE
+
+	RECORD /MYACRDEF/MYACR
+
+	integer*4	date_context
+
+	character*23	since_time,before_time
+	CHARACTER*12	USERNAME_FILTER(100)
+	INTEGER		USERNAME_FILTER_LEN(100)
+	CHARACTER*20	ACCOUNT_FILTER(100)
+	INTEGER		ACCOUNT_FILTER_LEN(100)
+	character*255	search_string
+	integer		search_string_len
+
+	INTEGER		USERNAME_FILTER_COUNT,ACCOUNT_FILTER_COUNT
+
+	integer*4	screen_width
+
+	logical		heading,do_pid
+
+
+!	COMMON /MYCOMMON/MYACR,USERNAME_FILTER,ACCOUNT_FILTER,USERNAME_FILTER_COUNT,ACCOUNT_FILTER_COUNT
+	COMMON /MYCOMMON/MYACR,screen_width,USERNAME_FILTER,ACCOUNT_FILTER,
+	1		USERNAME_FILTER_LEN,ACCOUNT_FILTER_LEN,
+	1		USERNAME_FILTER_COUNT,ACCOUNT_FILTER_COUNT,
+	1		date_context,search_string_len,heading,do_pid,
+	1		since_time,before_time,
+	1		search_string
